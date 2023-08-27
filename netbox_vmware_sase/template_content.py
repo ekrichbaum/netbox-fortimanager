@@ -8,7 +8,7 @@ from . import velocloud
 class VelocloudStatus(PluginTemplateExtension):
     def __init__(self, context):
         super().__init__(context)
-        self.settings = self.context["settings"].PLUGINS_CONFIG["netbox_velocloud"]
+        self.settings = self.context["settings"].PLUGINS_CONFIG["netbox_vmware_sase"]
         self.tenant = self.context["object"].name or ""  # name can be None.
         self.vco = self.context["object"].cf["VMWare_SASE_Orchestrator"]
         self.token = self.context["object"].cf["VMWare_SASE_API_Token"]
