@@ -13,11 +13,11 @@ class NetboxVelocloudConfig(PluginConfig):
     """
 
     # Plugin package name
-    name = "netbox_velocloud"
+    name = "netbox_vmware_sase"
 
     # Human-friendly name and description
-    verbose_name = "Velocloud"
-    description = "Plugin to show Velocloud information in Netbox"
+    verbose_name = "VMWare SASE"
+    description = "Plugin to show VMWare SASE information in Netbox"
 
     # Plugin version
     version = VERSION
