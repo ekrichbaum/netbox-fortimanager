@@ -10,8 +10,8 @@ class VelocloudStatus(PluginTemplateExtension):
         super().__init__(context)
         self.settings = self.context["settings"].PLUGINS_CONFIG["netbox_velocloud"]
         self.tenant = self.context["object"].name or ""  # name can be None.
-        self.vco = self.context["object"].cf["Orchestrator"]
-        self.token = self.context["object"].cf["SDWan_API_Token"]
+        self.vco = self.context["object"].cf["VMWare_SASE_Orchestrator"]
+        self.token = self.context["object"].cf["VMWare_SASE_API_Token"]
 
     def left_page(self):
         """Adds a status table to the page."""
