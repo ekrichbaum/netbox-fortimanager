@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-from netbox_velocloud.version import VERSION
+from netbox_vmware_sase.version import VERSION
 
 setup(
     name="netbox-vmware-sase",
