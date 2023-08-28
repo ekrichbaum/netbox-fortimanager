@@ -37,6 +37,9 @@ def get_vcodata(orchestrator: str, token: str):
         except Device.DoesNotExist:
             edge.devicematch="No matching serial"
             edge.deviceurl=""
+        except Device.MultipleObjectsReturned:
+            edge.devicematch="Duplicate netbox serials"
+            edge.deviceurl=""
         try:
             s = Site.objects.get(name=edge.name)
             edge.sitematch="Site exists"
