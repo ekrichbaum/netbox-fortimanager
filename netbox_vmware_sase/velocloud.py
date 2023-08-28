@@ -1,6 +1,8 @@
 import requests
 import json
 from types import SimpleNamespace as Namespace
+from dcim.models import Device
+from dcim.models import Site
 
 def get_vcodata(orchestrator: str, token: str):
     """Fetches data from sdwawn using orchestrator and token."""
@@ -25,6 +27,24 @@ def get_vcodata(orchestrator: str, token: str):
     except requests.exceptions.RequestException as err:
         retval.error = err
 
-    retval.data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
+    data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
+
+        for edge in data:
+        try:
+            d = Device.objects.get(serial=edge.serialNumber)
+            edge.devicematch="Device exists"
+            edge.deviceurl=d.get_absolute_url()
+        except Device.DoesNotExist:
+            edge.devicematch="No matching serial"
+            edge.deviceurl=""
+        try:
+            s = Site.objects.get(name=edge.name)
+            edge.sitematch="Site exists"
+            edge.siteurl=s.get_absolute_url()
+        except Site.DoesNotExist:
+            edge.sitematch="No matching site"
+            edge.siteurl=""
+
+    retval.data = data
 
     return retval
