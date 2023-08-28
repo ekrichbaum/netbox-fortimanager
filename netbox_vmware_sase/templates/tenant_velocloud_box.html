@@ -16,12 +16,13 @@
                 <td>{{ edge.name }}</td>
                 <td>{{ edge.modelNumber }}</td>
                 <td>{{ edge.serialNumber }}</td>
+                <td>{{ edge.softwareVersion }}</td>
                 <td>
-                        {% if edge.siteematch == "Site exists" %}
+                        {% if edge.sitematch == "Site exists" %}
                                 <a href ="{{ edge.siteurl }}">
                         {% endif %}
                         <span class="badge bg-{{ edge.sitematch|velocloud_sitefound_color }}">{{ edge.sitematch }}
-                        {% if edge.siteematch == "Site exists" %}
+                        {% if edge.sitematch == "Site exists" %}
                                 <a href ="{{ edge.siteurl }}">
                         {% endif %}
                 </td>
