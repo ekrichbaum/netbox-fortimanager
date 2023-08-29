@@ -4,12 +4,12 @@ from types import SimpleNamespace as Namespace
 from dcim.models import Device
 from dcim.models import Site
 
-def get_fmgdata(adom: str, host: str, user: str, pass: str):
+def get_fmgdata(adom: str, host: str, user: str, passwd: str):
     """Fetches data from fortimanager."""
     retval = type('fmg', (), {})()
     url=("https://%s/jsonrpc" % host)
     retval.url = url
-    body = "{ \"id\": 1, \"method\": \"exec\", \"params\": [{ \"data\": { \"user\": \"%s\", \"passwd\": \"%s\" }, \"url\": \"/sys/login/user\" }] }" % (user, pass)
+    body = "{ \"id\": 1, \"method\": \"exec\", \"params\": [{ \"data\": { \"user\": \"%s\", \"passwd\": \"%s\" }, \"url\": \"/sys/login/user\" }] }" % (user, passwd)
     retval.error = ""
     try:
         response = requests.post(url, data=body)
