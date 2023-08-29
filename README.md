@@ -12,6 +12,14 @@ Add the plugin to your `PLUGINS` list in `configuration.py`:
 PLUGINS = [
     "netbox_fortimanager",
 ]
+
+PLUGINS_CONFIG = {
+    "netbox_fortimanager": {
+        "fortimanager_host": "10.32.20.18",
+        "fortimanager_user": "blahuserblah",
+        "fortimanager_pass": "mysecretword",
+    },
+}
 ```
 
 Add a custom fields to Tenancy -> Tenant:
