@@ -7,11 +7,10 @@ from dcim.models import Site
 def get_fmgdata(adom: str, host: str, user: str, pass: str):
     """Fetches data from fortimanager."""
     retval = type('sdwan', (), {})()
-    url=("%sportal/rest/enterprise/getEnterpriseEdges" % orchestrator)
+    url=("https://%s/jsonrpc" % host)
     retval.url = url
-
-    headers = {'Authorization': "Token {}".format(token)}
-    response = requests.post(url, headers=headers)
+    body = "{ \"id\": 1, \"method\": \"exec\", \"params\": [{ \"data\": { \"user\": \"%s\", \"passwd\": \"%s\" }, \"url\": \"/sys/login/user\" }] }" % (user, pass)
+    response = requests.post(url, data=body)
 
     retval.error = ""
     try:
