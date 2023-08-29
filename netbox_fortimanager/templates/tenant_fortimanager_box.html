@@ -1,0 +1,42 @@
+{% load fortimanager %}
+
+<div class="card">
+    <h5 class="card-header">Fortimanager</h5>
+    <div class="card-body">
+        <table class="table table-hover attr-table">
+            <tr>
+                <td>ADOM Status
+                </td>
+                <td colspan=3> {{ fortimanager.error }} {{ err }}
+                </td>
+            </tr>
+            {% for edge in fortimanager.data %}
+            <tr>
+                <td><span class="badge bg-{{ edge.edgeState|velocloud_status_color }}">{{ edge.edgeState }}</span></td>
+                <td>{{ edge.name }}</td>
+                <td>{{ edge.modelNumber }}</td>
+                <td>{{ edge.serialNumber }}</td>
+                <td>{{ edge.softwareVersion }}</td>
+                <td>
+                        {% if edge.sitematch == "Site exists" %}
+                                <a href ="{{ edge.siteurl }}">
+                        {% endif %}
+                        <span class="badge bg-{{ edge.sitematch|velocloud_sitefound_color }}">{{ edge.sitematch }}
+                        {% if edge.sitematch == "Site exists" %}
+                                <a href ="{{ edge.siteurl }}">
+                        {% endif %}
+                </td>
+                <td>
+                        {% if edge.devicematch == "Device exists" %}
+                                <a href ="{{ edge.deviceurl }}">
+                        {% endif %}
+                        <span class="badge bg-{{ edge.devicematch|velocloud_devicefound_color }}">{{ edge.devicematch }}
+                        {% if edge.devicematch == "Device exists" %}
+                                </a>
+                        {% endif %}
+                </td>
+            </tr>
+            {% endfor %}        </table>
+        </table>
+    </div>
+</div>
