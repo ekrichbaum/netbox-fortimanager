@@ -4,8 +4,8 @@ from types import SimpleNamespace as Namespace
 from dcim.models import Device
 from dcim.models import Site
 
-def get_fmgdata(orchestrator: str, token: str):
-    """Fetches data from sdwawn using orchestrator and token."""
+def get_fmgdata(adom: str, host: str, user: str, pass: str):
+    """Fetches data from fortimanager."""
     retval = type('sdwan', (), {})()
     url=("%sportal/rest/enterprise/getEnterpriseEdges" % orchestrator)
     retval.url = url
