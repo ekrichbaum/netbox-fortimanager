@@ -10,31 +10,12 @@
                 <td colspan=3> {{ fortimanager.error }} {{ err }}
                 </td>
             </tr>
-            {% for edge in fortimanager.data %}
+            {% for device in fortimanager.devices %}
             <tr>
-                <td><span class="badge bg-{{ edge.edgeState|velocloud_status_color }}">{{ edge.edgeState }}</span></td>
-                <td>{{ edge.name }}</td>
-                <td>{{ edge.modelNumber }}</td>
-                <td>{{ edge.serialNumber }}</td>
-                <td>{{ edge.softwareVersion }}</td>
-                <td>
-                        {% if edge.sitematch == "Site exists" %}
-                                <a href ="{{ edge.siteurl }}">
-                        {% endif %}
-                        <span class="badge bg-{{ edge.sitematch|velocloud_sitefound_color }}">{{ edge.sitematch }}
-                        {% if edge.sitematch == "Site exists" %}
-                                <a href ="{{ edge.siteurl }}">
-                        {% endif %}
-                </td>
-                <td>
-                        {% if edge.devicematch == "Device exists" %}
-                                <a href ="{{ edge.deviceurl }}">
-                        {% endif %}
-                        <span class="badge bg-{{ edge.devicematch|velocloud_devicefound_color }}">{{ edge.devicematch }}
-                        {% if edge.devicematch == "Device exists" %}
-                                </a>
-                        {% endif %}
-                </td>
+                <td>{{ device.name }}</td>
+                <td>{{ device.platform_str }}</td>
+                <td>{{ device.os_ver }}.{{ device.patch }}</td>
+                <td>{{ device.sn }}</td>
             </tr>
             {% endfor %}        </table>
         </table>
