@@ -27,7 +27,7 @@ class NetboxFortimanagerConfig(PluginConfig):
     author_email = "eric@telic.us"
 
     # Configuration parameters that MUST be defined by the user (if any)
-    required_settings = []
+    required_settings = ["fortimanager_host", "fortimanager_user", "fortimanager_pass"]
 
     # Default configuration parameter values, if not set by the user
     default_settings = {
