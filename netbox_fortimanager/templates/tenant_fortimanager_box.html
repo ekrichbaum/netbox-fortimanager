@@ -16,6 +16,15 @@
                 <td>{{ device.platform_str }}</td>
                 <td>{{ device.sn }}</td>
                 <td>{{ device.os_ver }}.{{ device.patch }}</td>
+                <td>
+                        {% if device.devicematch == "Device exists" %}
+                                <a href ="{{ device.deviceurl }}">
+                        {% endif %}
+                        <span class="badge bg-{{ device.devicematch|fortimanager_devicefound_color }}">{{ device.devicematch }}
+                        {% if device.devicematch == "Device exists" %}
+                                </a>
+                        {% endif %}
+                </td>
             </tr>
             {% endfor %}        </table>
         </table>
