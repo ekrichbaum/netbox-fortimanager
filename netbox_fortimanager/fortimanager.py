@@ -31,6 +31,17 @@ def get_fmgdata(adom: str, host: str, user: str, passwd: str):
         adominfobody = "{ \"method\": \"get\", \"params\": [{ \"url\": \"/dvmdb/adom/%s/device\" }], \"session\": \"%s\", \"verbose\": 1, \"id\": 1 }" % (adom, sessiontoken)
         response = requests.post(url, verify=False, data=adominfobody)
         data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
+        for device in data.result[0].data:
+            try:
+                d = Device.objects.get(serial=edge.serialNumber)
+                device.devicematch="Device exists"
+                device.deviceurl=d.get_absolute_url()
+            except Device.DoesNotExist:
+                device.devicematch="No matching serial"
+                device.deviceurl=""
+            except Device.MultipleObjectsReturned:
+                device.devicematch="Duplicate netbox serials"
+                device.deviceurl=""
         retval.devices = data.result[0].data
     else:
         retval.error = data.result[0].status.message
