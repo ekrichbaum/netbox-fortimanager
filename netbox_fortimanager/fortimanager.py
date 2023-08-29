@@ -3,18 +3,21 @@ import json
 from types import SimpleNamespace as Namespace
 from dcim.models import Device
 from dcim.models import Site
+from requests.packages.urllib3.exceptions import InsecureRequestWarning
 
 def get_fmgdata(adom: str, host: str, user: str, passwd: str):
     """Fetches data from fortimanager."""
-    retval = type('fmg', (), {})()
+    retval = type('fortimanager', (), {})()
     url=("https://%s/jsonrpc" % host)
     retval.url = url
     body = "{ \"id\": 1, \"method\": \"exec\", \"params\": [{ \"data\": { \"user\": \"%s\", \"passwd\": \"%s\" }, \"url\": \"/sys/login/user\" }] }" % (user, passwd)
     retval.error = ""
+    requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
     try:
-        response = requests.post(url, data=body)
+        response = requests.post(url, verify=False, data=body)
         response.raise_for_status()
-        # Code here will only run if the request is successful
+        data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
+        retval.data = data
     except requests.exceptions.HTTPError as errh:
         retval.error = errh
     except requests.exceptions.ConnectionError as errc:
@@ -23,11 +26,12 @@ def get_fmgdata(adom: str, host: str, user: str, passwd: str):
         retval.error = errt
     except requests.exceptions.RequestException as err:
         retval.error = err
-
-    # check the session token    
-    data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
-
-
-    retval.data = data
-
+    if retval.data.result[0].status.code == 0:
+        sessiontoken = data.session
+        adominfobody = "{ \"method\": \"get\", \"params\": [{ \"url\": \"/dvmdb/adom/%s/device\" }], \"session\": \"%s\", \"verbose\": 1, \"id\": 1 }" % (adom, sessiontoken)
+        response = requests.post(url, verify=False, data=adominfobody)
+        data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
+        retval.devices = data.result[0].data
+    else:
+        retval.error = data.result[0].status.message
     return retval
