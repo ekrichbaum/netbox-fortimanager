@@ -1,1 +1,1 @@
-graft netbox_vmware_sase/templates
+graft netbox_fortimanager/templates
