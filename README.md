@@ -1,6 +1,6 @@
-# VMWare SASE Status in NetBox
+# Fortimanager Data in NetBox
 
-Plugin to show VMWare SASE status in NetBox on the tenant page.
+Plugin to show Fortimanager data in NetBox on the tenant page.
 
 ![Preview](docs/images/preview.png)
 
@@ -10,14 +10,17 @@ Add the plugin to your `PLUGINS` list in `configuration.py`:
 
 ```python
 PLUGINS = [
-    "netbox_vmware_sase",
+    "netbox_fortimanager",
 ]
 ```
 
-Add 2 custom fields to Tenancy -> Tenant:
-    VMWare_SASE_API_Token type text
-    VMWare_SASE_Orchestrator type text
+Add a custom fields to Tenancy -> Tenant:
+    Fortimanager_ADOM type text
+    
 
-Create a user within the Enterprise within the SDWan Orchestrator. Login with that user and create an API token.
+Plugin data:
+    FortimanagerUser
+    FortimanagerPassword
 
-In a tenant, set the orchestrator link (with trailing /) and API key created in previous step.
+
+Create a user within the Fortimanager and grant API access.
