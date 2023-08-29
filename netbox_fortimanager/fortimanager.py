@@ -33,7 +33,7 @@ def get_fmgdata(adom: str, host: str, user: str, passwd: str):
         data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
         for device in data.result[0].data:
             try:
-                d = Device.objects.get(serial=edge.serialNumber)
+                d = Device.objects.get(serial=device.sn)
                 device.devicematch="Device exists"
                 device.deviceurl=d.get_absolute_url()
             except Device.DoesNotExist:
