@@ -25,10 +25,4 @@ PLUGINS_CONFIG = {
 Add a custom fields to Tenancy -> Tenant:
     Fortimanager_ADOM type text
     
-
-Plugin data:
-    FortimanagerUser
-    FortimanagerPassword
-
-
 Create a user within the Fortimanager and grant API access.
