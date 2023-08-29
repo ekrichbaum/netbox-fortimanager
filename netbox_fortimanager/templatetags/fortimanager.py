@@ -2,8 +2,7 @@ from django import template  # pylint: disable=import-error
 
 register = template.Library()  # pylint: disable=invalid-name
 
-
 @register.filter(is_safe=True)
-def fmg_status_color(value: str):
-    local_colors = {"CONNECTED": "success", "OFFLINE": "danger", "NEVER_ACTIVATED": "blue"}
-    return local_colors.get(value, "default")
+def fortimanager_devicefound_color(value: str):
+    local_colors = {"Device exists": "success", "No matching serial": "danger"}
+    return local_colors.get(value, "gray")
