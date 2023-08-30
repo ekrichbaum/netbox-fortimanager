@@ -18,17 +18,18 @@ class FortimanagerStatus(PluginTemplateExtension):
         """Adds a status table to the page."""
         extra_context = {
         }
-        try:
-            extra_context["fortimanager"] = fortimanager.get_fmgdata(
-                self.fortimanager_adom,
-                self.fortimanager_host,
-                self.fortimanager_user,
-                self.fortimanager_pass,
-            )
-        except Exception as err:  # pylint: disable=broad-except
-            # Be very defensive so that broken Fortimanager doesn't break Netbox.
-            extra_context["err"]=err
-            pass
+        if not(self.adom in (None, ''):
+            try:
+                extra_context["fortimanager"] = fortimanager.get_fmgdata(
+                    self.fortimanager_adom,
+                    self.fortimanager_host,
+                    self.fortimanager_user,
+                    self.fortimanager_pass,
+                )
+            except Exception as err:  # pylint: disable=broad-except
+                # Be very defensive so that broken Fortimanager doesn't break Netbox.
+                extra_context["err"]=err
+                pass
         return self.render("tenant_fortimanager_box.html", extra_context=extra_context)
 
 class FortimanagerStatusTenant(FortimanagerStatus):
