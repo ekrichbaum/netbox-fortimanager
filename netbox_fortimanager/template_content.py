@@ -18,7 +18,7 @@ class FortimanagerStatus(PluginTemplateExtension):
         """Adds a status table to the page."""
         extra_context = {
         }
-        if not(self.adom in (None, ''):
+        if not(self.adom in (None, '')):
             try:
                 extra_context["fortimanager"] = fortimanager.get_fmgdata(
                     self.fortimanager_adom,
