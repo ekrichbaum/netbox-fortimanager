@@ -32,6 +32,8 @@ def get_fmgdata(adom: str, host: str, user: str, passwd: str):
         response = requests.post(url, verify=False, data=adominfobody)
         data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
         for device in data.result[0].data:
+            tempnum = float(device.os_ver)+(device.mr * 0.1)
+            device.realver = "%s.%s" % (str(tempnum), device.patch) 
             try:
                 d = Device.objects.get(serial=device.sn)
                 device.devicematch="Device exists"
