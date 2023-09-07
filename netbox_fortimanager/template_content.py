@@ -1,7 +1,6 @@
 import re
 
 from extras.plugins import PluginTemplateExtension  # pylint: disable=import-error
-
 from . import fortimanager
 
 class FortimanagerStatus(PluginTemplateExtension):
@@ -20,7 +19,7 @@ class FortimanagerStatus(PluginTemplateExtension):
         }
         if not(self.fortimanager_adom in (None, '')):
             try:
-                extra_context["fortimanager"] = fortimanager.get_fmgdata(
+                extra_context["fortimanager"] = fortimanager.get_data(
                     self.fortimanager_adom,
                     self.fortimanager_host,
                     self.fortimanager_user,

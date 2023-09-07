@@ -5,7 +5,7 @@ from dcim.models import Device
 from dcim.models import Site
 from requests.packages.urllib3.exceptions import InsecureRequestWarning
 
-def get_fmgdata(adom: str, host: str, user: str, passwd: str):
+def get_data(adom: str, host: str, user: str, passwd: str):
     """Fetches data from fortimanager."""
     retval = type('fortimanager', (), {})()
     url=("https://%s/jsonrpc" % host)
@@ -33,7 +33,13 @@ def get_fmgdata(adom: str, host: str, user: str, passwd: str):
         data = json.loads(response.text, object_hook=lambda d: Namespace(**d))
         for device in data.result[0].data:
             tempnum = float(device.os_ver)+(device.mr * 0.1)
-            device.realver = "%s.%s" % (str(tempnum), device.patch) 
+            device.realver = "%s.%s" % (str(tempnum), device.patch)
+            #
+            # copy some fields to more netboxy fields
+            device.serial = device.sn
+            device.device_type = device.platform_str
+            # this will make tables, etc. more standard later
+            #
             try:
                 d = Device.objects.get(serial=device.sn)
                 device.devicematch="Device exists"

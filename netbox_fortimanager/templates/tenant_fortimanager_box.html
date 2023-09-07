@@ -13,8 +13,8 @@
             {% for device in fortimanager.devices %}
             <tr>
                 <td>{{ device.name }}</td>
-                <td>{{ device.platform_str }}</td>
-                <td>{{ device.sn }}</td>
+                <td>{{ device.device_type }}</td>
+                <td>{{ device.serial }}</td>
                 <td>{{ device.realver }}</td>
                 <td>
                         {% if device.devicematch == "Device exists" %}

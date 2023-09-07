@@ -1,0 +1,33 @@
+{% load fortimanager %}
+
+<div class="card">
+    <h5 class="card-header">Fortimanager</h5>
+    <div class="card-body">
+        <table class="table table-hover attr-table">
+            <tr>
+                <td>ADOM Status
+                </td>
+                <td colspan=3> {{ fortimanager.error }} {{ err }}
+                </td>
+            </tr>
+            {% for device in fortimanager.devices %}
+            <tr>
+                <td>{{ device.name }}</td>
+                <td>{{ device.desc }}</td>
+                <td>{{ device.device_type }}</td>
+                <td>{{ device.serial }}</td>
+                <td>{{ device.realver }}</td>
+                <td>
+                        {% if device.devicematch == "Device exists" %}
+                                <a href ="{{ device.deviceurl }}">
+                        {% endif %}
+                        <span class="badge bg-{{ device.devicematch|fortimanager_devicefound_color }}">{{ device.devicematch }}
+                        {% if device.devicematch == "Device exists" %}
+                                </a>
+                        {% endif %}
+                </td>
+            </tr>
+            {% endfor %}        </table>
+        </table>
+    </div>
+</div>
