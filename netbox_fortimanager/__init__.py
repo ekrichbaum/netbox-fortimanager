@@ -9,7 +9,7 @@ from .version import VERSION
 
 class NetboxFortimanagerConfig(PluginConfig):
     """
-    This class defines attributes for the NetBox Velocloud plugin.
+    This class defines attributes for the NetBox Fortimanager plugin.
     """
 
     # Plugin package name

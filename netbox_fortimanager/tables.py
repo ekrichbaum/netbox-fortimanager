@@ -1,21 +1,21 @@
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
-from .models import FortimanagerDevice
+from .models import NetboxFortimanagerConfig
 
 DEVICE_MATCH_LINK = """
 {% if record.devicematch == "Device exists" %}
     <a href ="{{ record.deviceurl }}">
 {% endif %}
-    <span class="badge bg-{% if record.devicematch == "No matching serial" %}danger{% endif %}{% if record.devicematch == "Device exists" %}success{% endif %}">{{ record.devicematch }}
+    <span class="badge bg-{% if record.devicematch == "No matching serial" %}danger{% endif %}{% if record.devicematch == "Device exists" %}success{% endif %}">{{ record.devicematch }}</span>
 {% if record.devicematch == "Device exists" %}
     </a>
 {% endif %}
 """
 
-class FortimanagerDeviceTable(NetBoxTable):
+class NetboxFortimanagerConfigTable(NetBoxTable):
     devicematch = tables.TemplateColumn(template_code=DEVICE_MATCH_LINK)
 
     class Meta(NetBoxTable.Meta):
-        model = FortimanagerDevice
+        model = NetboxFortimanagerConfig
         fields = ('name', 'desc',  'device_type', 'serial', 'realver', 'os_ver', 'mr', 'patch', 'devicematch')
         default_columns = ('name', 'device_type', 'serial', 'realver', 'devicematch')

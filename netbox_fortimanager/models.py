@@ -1,10 +1,9 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
-
 from netbox.models import NetBoxModel
 
-class FortimanagerDevice(NetBoxModel):
+class NetboxFortimanagerConfig(NetBoxModel):
     name = models.CharField(
         max_length=50,
         blank=True
@@ -29,15 +28,13 @@ class FortimanagerDevice(NetBoxModel):
         max_length=50,
         blank=True
     )
-    mr = models.CharField(
-        max_length=50,
+    mr = models.IntegerField(
         blank=True
     )
-    patch = models.CharField(
-        max_length=50,
+    patch = models.IntegerField(
         blank=True
     )
-    deviceurl = models.CharField(
+    deviceurl = models.URLField(
         max_length=50,
         blank=True
     )
@@ -52,37 +49,35 @@ class FortimanagerDevice(NetBoxModel):
         verbose_name = "Fortimanager Device"
 
     @property
-    def size(self):
-        """
-        Wrapper around `document.size` to suppress an OSError in case the file is inaccessible. Also opportunistically
-        catch other exceptions that we know other storage back-ends to throw.
-        """
-        expected_exceptions = [OSError]
-
-        try:
-            from botocore.exceptions import ClientError
-            expected_exceptions.append(ClientError)
-        except ImportError:
-            pass
-
-        try:
-            return self.document.size
-        except:
-            return None
-
-    @property
     def __str__(self):
         if self.name:
             return self.name
 
-        if self.external_url:
-            return self.external_url
+        if self.desc:
+            return self.desc
 
-        filename = self.document.name.rsplit('/', 1)[-1]
-        return filename.split('_', 1)[1]
+        if self.device_type:
+            return self.device_type
+
+        if self.serial:
+            return self.serial
+
+        if self.realver:
+            return self.realver
+
+        if self.os_ver:
+            return self.osver
+
+        if self.devicematch:
+            return self.devicematch
+
+        if self.deviceurl:
+            return self.deviceurl
+
+        return ""
 
     def clean(self):
         super().clean()
 
     def get_absolute_url(self):
-        return reverse('plugins:netbox_fortimanager:FortimanagerDevice', args=[self.pk])
+        return reverse('plugins:netbox_fortimanager:netboxfortimanagerconfig', args=[self.pk])
