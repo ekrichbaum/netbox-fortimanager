@@ -5,7 +5,7 @@ from tenancy.models import Tenant
 from . import forms, models, tables, filtersets
 from . import fortimanager
 from utilities.views import ViewTab, register_model_view
-from utilities.htmx import is_embedded, is_htmx
+#from utilities.htmx import is_embedded, is_htmx
 from django.utils.translation import gettext as _
 from django.conf import settings
 from django.shortcuts import get_object_or_404, redirect, render, reverse
