@@ -1,6 +1,6 @@
 from django.urls import path
-from . import models, views
+from . import views
 
 urlpatterns = (
-    path('tenancy/tenants/<int:pk>/fortimanager/', views.NetboxFortimanagerConfigListView.as_view(), name='fortimanagerdevice_list'),
+    path('tenancy/tenants/<int:pk>/fortimanager/', views.FortiManagerDeviceListView.as_view(), name='fortimanagerdevice_list'),
 )
