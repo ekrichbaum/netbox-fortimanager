@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-fortimanager"
+version = "0.0.2"
+description = "Netbox Plugin to show Fortimanager information in Netbox."
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["netbox_fortimanager*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"*" = ["*.html"]
